@@ -12,9 +12,11 @@ Never print tokens, decrypted cache contents, authorization headers, or sensitiv
 
 ## Secret gate before publication
 
+Use Python 3.11 or newer and approved Gitleaks 8.30.1 on absolute PATH.
+
 Before publishing the current PR branch, commit the complete candidate and run
-`python3 scripts/secret_gate.py` (native Windows: `python`). Require exit 0;
-missing tooling/authentication, scan errors and skipped scans block publication.
+`python3 -I scripts/secret_gate.py` (native Windows: `python -I`). Require exit 0;
+missing tooling, scan errors and skipped scans block publication.
 Then run the existing repository gates. Repeat after changing outgoing commits.
 Push exactly the scanned HEAD. This PR scan covers the current branch against its
 fetched intended base; other refs, multi-ref pushes and rewritten history require
